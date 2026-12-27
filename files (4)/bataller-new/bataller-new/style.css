@@ -1,0 +1,108 @@
+/* Colors: teal #0f6e72, beige #f7f1e6, coral #e98573 */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Poppins', Arial, sans-serif; color: #27393b; line-height: 1.6; }
+a { color: #0f6e72; }
+h1, h2 { color: #0f6e72; }
+h2 { text-align: center; }
+
+/* Navigation */
+header { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 16px 8%; }
+.logo { font-weight: bold; text-decoration: none; }
+nav a { margin-right: 16px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+/* Sections */
+section { padding: 50px 8%; }
+.beige { background: #f7f1e6; }
+.intro { text-align: center; }
+.brand { border-left: 4px solid #e98573; padding-left: 12px; }
+
+/* Fixed number of columns, so items stay in place */
+.grid, .photo-row { display: grid; gap: 20px; }
+.two, .photo-row, .hero { grid-template-columns: repeat(2, 1fr); }
+.three { grid-template-columns: repeat(3, 1fr); }
+.four { grid-template-columns: repeat(4, 1fr); }
+.hero { align-items: center; }
+
+/* Images */
+.photo { width: 100%; height: 260px; object-fit: cover; border-radius: 15px; }
+.photo-row { margin-bottom: 20px; }
+.hero .photo { height: 400px; }
+
+/* Cards */
+.card { background: white; border: 1px solid #ddd; border-radius: 12px; padding: 20px; }
+article.card:hover { border-color: #e98573; }
+.icon { font-size: 30px; }
+
+/* Steps and contact list */
+.steps, .details { list-style: none; padding: 0; }
+.steps li { border-top: 3px solid #0f6e72; }
+.steps b { color: #0f6e72; font-size: 24px; }
+.details { overflow-wrap: anywhere; }
+
+/* Buttons */
+.btn { display: inline-block; margin: 5px; padding: 10px 20px; border: 2px solid #0f6e72; border-radius: 8px; background: #0f6e72; color: white; text-decoration: none; cursor: pointer; }
+.btn-outline { background: white; color: #0f6e72; }
+.btn:hover { background: #e98573; border-color: #e98573; color: #27393b; }
+
+/* Form */
+label { display: block; margin-bottom: 10px; }
+input, textarea { width: 100%; padding: 8px; border: 1px solid #aaa; border-radius: 6px; font-family: inherit; }
+
+/* Footer */
+footer { background: #0f6e72; color: white; text-align: center; padding: 30px 8%; overflow-wrap: anywhere; }
+footer a { color: white; margin: 0 8px; }
+
+/* Keeps the content centered, even on very large monitors */
+header, section { padding-left: max(5%, calc((100% - 1100px) / 2)); padding-right: max(5%, calc((100% - 1100px) / 2)); }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+
+/* Extra design */
+header { background: white; box-shadow: 0 2px 8px #0001; }
+nav a.active { border-bottom: 3px solid #e98573; }
+.hero { background: linear-gradient(135deg, #f7f1e6, #e3f1f0); }
+h2::after { content: ""; display: block; width: 60px; height: 4px; margin: 8px auto 20px; background: #e98573; }
+.card { box-shadow: 0 4px 12px #0001; }
+article.card { border-top: 4px solid #0f6e72; }
+
+/* Tablet */
+@media (max-width: 950px) {
+  .four { grid-template-columns: repeat(2, 1fr); }
+  .three, .two, .hero { grid-template-columns: 1fr; }
+}
+/* Phone */
+@media (max-width: 600px) {
+  .four, .photo-row { grid-template-columns: 1fr; }
+}
+
+/* Fills the screen so the footer stays at the bottom */
+main { min-height: 100vh; display: flex; flex-direction: column; }
+main > section:last-child { flex: 1; }
+.hero { min-height: 80vh; }
+.wide { display: block; height: 280px; margin-bottom: 20px; }
+.center { text-align: center; }
+
+/* Page title banner (How It Works and Contact Us) */
+.banner { background: #0f6e72; color: white; text-align: center; padding: 45px 20px; }
+.banner h1 { color: white; margin: 0; }
+
+/* How It Works timeline */
+.timeline { list-style: none; max-width: 700px; margin: 0 auto 30px; padding: 0; }
+.timeline li { background: white; border-left: 6px solid #e98573; border-radius: 12px; box-shadow: 0 4px 12px #0001; padding: 18px 24px; margin-bottom: 20px; }
+.timeline b { color: #0f6e72; font-size: 28px; }
+.timeline h3, .timeline p { margin: 4px 0; }
+
+/* Contact page: details on the left, form on the right */
+.contact-box { display: grid; grid-template-columns: 2fr 3fr; max-width: 950px; margin: 0 auto; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px #0002; }
+.info { background: #e3f1f0; padding: 30px; overflow-wrap: anywhere; }
+.info h2, .form h2 { text-align: left; margin-top: 0; }
+.info h2::after, .form h2::after { margin-left: 0; }
+.form { border: none; box-shadow: none; padding: 30px; }
+.form input, .form textarea { padding: 12px; margin-top: 4px; background: #f9f9f9; }
+.form input:focus, .form textarea:focus { border-color: #0f6e72; background: white; }
+.form .btn { width: 100%; margin: 10px 0; font-size: 16px; }
+
+@media (max-width: 700px) {
+  .contact-box { grid-template-columns: 1fr; }
+}
